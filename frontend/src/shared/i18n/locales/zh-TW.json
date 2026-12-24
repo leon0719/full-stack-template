@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "App",
+    "version": "更新紀錄 v{{version}}",
     "loading": "載入中…",
     "confirm": "確定",
     "cancel": "取消",
@@ -63,6 +64,12 @@
     }
   },
   "pages": {
+    "changelog": {
+      "title": "更新紀錄",
+      "current": "目前版本",
+      "added": "新功能",
+      "improved": "改善與修正"
+    },
     "home": {
       "title": "React FSD Template",
       "subtitle": "Vite + React 19 + TanStack + Tailwind，採 FSD pages-first 架構。",

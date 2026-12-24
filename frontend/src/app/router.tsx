@@ -43,6 +43,11 @@ const demoRoute = createRoute({
   path: "/demo",
   component: lazyRouteComponent(() => import("@/pages/demo"), "DemoPage"),
 });
+const changelogRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/changelog",
+  component: lazyRouteComponent(() => import("@/pages/changelog"), "ChangelogPage"),
+});
 const loginRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/login",
@@ -73,6 +78,7 @@ const adminRoute = createRoute({
 const routeTree = rootRoute.addChildren([
   homeRoute,
   demoRoute,
+  changelogRoute,
   loginRoute,
   loginCallbackRoute,
   logoutRoute,

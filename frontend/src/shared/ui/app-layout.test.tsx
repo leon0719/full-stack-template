@@ -9,6 +9,7 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 import { useAuthStore } from "@/shared/auth";
+import { APP_VERSION } from "@/shared/config";
 import { AppLayout } from "./app-layout";
 
 describe("AppLayout", () => {
@@ -34,6 +35,21 @@ describe("AppLayout", () => {
     render(<AppLayout />);
     expect(screen.getByText("admin")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /logout|登出/i })).toHaveAttribute("href", "/logout");
+  });
+
+  it("shows the app version linking to the changelog", () => {
+    useAuthStore.setState({
+      user: { id: "1", name: "admin", roles: ["admin"] },
+      status: "authenticated",
+    });
+    render(<AppLayout />);
+    const link = screen.getByRole("link", { name: `更新紀錄 v${APP_VERSION}` });
+    expect(link).toHaveAttribute("href", "/changelog");
+  });
+
+  it("hides the version link when not authenticated", () => {
+    render(<AppLayout />);
+    expect(screen.queryByRole("link", { name: /更新紀錄/ })).not.toBeInTheDocument();
   });
 
   it("hides the logout link when not authenticated", () => {

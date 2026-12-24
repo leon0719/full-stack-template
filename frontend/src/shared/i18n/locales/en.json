@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "App",
+    "version": "What's new v{{version}}",
     "loading": "Loading…",
     "confirm": "OK",
     "cancel": "Cancel",
@@ -63,6 +64,12 @@
     }
   },
   "pages": {
+    "changelog": {
+      "title": "What's new",
+      "current": "Current version",
+      "added": "New",
+      "improved": "Improvements and fixes"
+    },
     "home": {
       "title": "React FSD Template",
       "subtitle": "Vite + React 19 + TanStack + Tailwind, FSD pages-first architecture.",
